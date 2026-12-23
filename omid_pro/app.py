@@ -1,9 +1,30 @@
+"""Application entry: login gate, then studio shell."""
 from __future__ import annotations
-from .main_window import *
-from .login import LoginDialog
-from .studio_window import StudioMainWindow
 
+import sys
+
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QFont, QIcon
+from PyQt5.QtWidgets import QApplication, QDialog
+
+from .common import (
+    APP_ICON,
+    APP_NAME,
+    APP_VERSION,
+    HAS_PYGETWINDOW,
+    HAS_PYNPUT,
+    HAS_WIN32,
+    USER_DATA_DIR,
+    pyautogui,
+)
+from .login import LoginDialog
+from .main_window import CompactPanel
+from .studio_window import StudioMainWindow
+from .theme import StyleSheet, ThemeManager
+
+# Public alias used by tests and launchers
 MainWindow = StudioMainWindow
+
 
 class OmidApplication:
     """نقطه ورود اصلی برنامه"""
@@ -14,14 +35,12 @@ class OmidApplication:
         self.app.setApplicationVersion(APP_VERSION)
         if APP_ICON.is_file():
             self.app.setWindowIcon(QIcon(str(APP_ICON)))
-        self.app.setLayoutDirection(Qt.RightToLeft)  # پشتیبانی RTL فارسی
+        self.app.setLayoutDirection(Qt.RightToLeft)
         try:
             self.app.setFont(QFont("Vazirmatn", 10))
         except Exception:
             pass
-        # Dialogs, menus and message boxes are separate top-level windows, so
-        # the palette must be installed on the application, not only on the
-        # main window; otherwise unreadable light-on-light text can appear.
+        # Dialogs and menus are top-level windows; palette must be app-wide.
         self.app.setStyleSheet(StyleSheet.main())
         self.window = MainWindow()
         self.compact = CompactPanel(self.window)
@@ -47,7 +66,6 @@ class OmidApplication:
 
 
 def main() -> None:
-    # تنظیم DPI Awareness در ویندوز (اختیاری)
     if sys.platform == "win32":
         try:
             import ctypes
