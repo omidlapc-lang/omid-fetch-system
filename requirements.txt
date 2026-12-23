@@ -1,0 +1,7 @@
+PyQt5
+PyAutoGUI
+pywin32
+PyGetWindow
+pynput
+opencv-python-headless
+Pillow

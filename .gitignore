@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Build / release artifacts
+build-work/
+release/
+release-v*/
+*.exe
+*.dll
+*.pyd
+*.spec
+
+# Offline wheels (large; keep local only)
+wheelhouse/
+omid-deps/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# User data / secrets
+.omid_fetch_system/
+*.log
+.env
+*.json.bak
+
+# Temporary
+*.tmp
+*.temp
